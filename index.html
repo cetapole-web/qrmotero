@@ -230,6 +230,197 @@
             margin: 30px auto; 
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 8, 18, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .security-modal {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            padding: 28px 22px 24px;
+            border-radius: 26px;
+            background: linear-gradient(165deg, rgba(22, 32, 52, 0.92) 0%, rgba(10, 18, 32, 0.96) 100%);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 28px rgba(56, 189, 248, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            text-align: center;
+            transform: scale(0.94);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active .security-modal {
+            transform: scale(1);
+        }
+
+        .security-modal::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 26px;
+            padding: 1.5px;
+            background: linear-gradient(180deg, #f59e0b 0%, rgba(245, 158, 11, 0.35) 45%, #38bdf8 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .security-icon-wrap {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-lock-glow {
+            font-size: 2.6rem;
+            color: #f59e0b;
+            filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.55));
+        }
+
+        .icon-shield-badge {
+            position: absolute;
+            right: 6px;
+            bottom: 4px;
+            width: 26px;
+            height: 26px;
+            background: #0d1726;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38bdf8;
+            font-size: 0.95rem;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+            border: 1.5px solid #38bdf8;
+        }
+
+        .modal-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.4;
+            margin-bottom: 22px;
+        }
+
+        .pin-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .pin-box {
+            width: 44px;
+            height: 50px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            background: rgba(15, 28, 46, 0.75);
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+            caret-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.15), inset 0 2px 6px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .pin-box:focus {
+            border-color: #38bdf8;
+            background: rgba(20, 42, 68, 0.95);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+            transform: translateY(-2px);
+        }
+
+        .pin-box.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.55);
+        }
+
+        .modal-error-msg {
+            min-height: 18px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #fca5a5;
+            margin-bottom: 14px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-error-msg.visible {
+            opacity: 1;
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-modal-cancel {
+            padding: 13px 10px;
+            border-radius: 24px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(30, 41, 59, 0.65);
+            color: #fca5a5;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-modal-accept {
+            padding: 13px 10px;
+            border-radius: 24px;
+            border: none;
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            color: #04101d;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.45);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake {
+            animation: shake 0.35s ease;
+        }
     </style>
 </head>
 <body>
@@ -441,7 +632,7 @@
                     </div>
 
                     <div class="info-card">
-                        <div class="card-icon"><i class="fa-solid fa-motorcycle"></i></div>
+                        <div class="card-icon" id="icon-mod-vehi"><i class="fa-solid fa-motorcycle"></i></div>
                         <div class="card-details">
                             <div class="info-label">Modelo del Vehículo</div>
                             <div class="info-value" id="motero-mod-vehi">---</div>
@@ -457,7 +648,7 @@
                     </div>
 
                     <div class="info-card">
-                        <div class="card-icon"><i class="fa-solid fa-gears"></i></div>
+                        <div class="card-icon" id="icon-tipo-vehi"><i class="fa-solid fa-gears"></i></div>
                         <div class="card-details">
                             <div class="info-label">Tipo de Vehículo</div>
                             <div class="info-value" id="motero-tipo-vehi">---</div>
@@ -476,6 +667,34 @@
                 <!-- ACCIONES -->
                 <a id="btn-call-contact" href="#" class="btn-call">📞 LLAMAR A CONTACTO</a>
                 <a id="link-support" href="#" target="_blank" class="btn-whatsapp">💬 SOPORTE WHATSAPP</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="access-modal" class="modal-overlay" onclick="cerrarModalSiFuera(event)">
+        <div class="security-modal" id="security-modal-card">
+            <div class="security-icon-wrap">
+                <i class="fa-solid fa-lock icon-lock-glow"></i>
+                <span class="icon-shield-badge"><i class="fa-solid fa-shield-halved"></i></span>
+            </div>
+
+            <div class="modal-title">ACCESO REQUERIDO</div>
+            <div class="modal-subtitle">Ingrese el código de acceso<br>autorizado:</div>
+
+            <div class="pin-inputs" id="pin-container">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 1">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 2">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 3">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 4">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 5">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 6">
+            </div>
+
+            <div id="modal-error" class="modal-error-msg">Código incorrecto. Acceso denegado.</div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-cancel" onclick="cerrarModalAcceso()">CANCELAR</button>
+                <button type="button" class="btn-modal-accept" onclick="validarCodigoModal()">ACEPTAR</button>
             </div>
         </div>
     </div>
@@ -605,7 +824,24 @@
             setTxt('motero-veh-year', fields['año_vehi'] || fields.ano_vehi || '---');
             setTxt('motero-mod-vehi', fields.mod_vehi || '---');
             setTxt('motero-marc-vehi', fields.marc_vehi || '---');
-            setTxt('motero-tipo-vehi', fields.tipo_vehi || '---');
+            const tipoVehiValor = fields.tipo_vehi || '---';
+            setTxt('motero-tipo-vehi', tipoVehiValor);
+
+            const tipoNormalizado = String(tipoVehiValor).trim().toLowerCase();
+            let iconoVehiculo = '<i class="fa-solid fa-gears"></i>';
+
+            if (tipoNormalizado.includes('auto') || tipoNormalizado.includes('carro')) {
+                iconoVehiculo = '<i class="fa-solid fa-car"></i>';
+            } else if (tipoNormalizado.includes('moto')) {
+                iconoVehiculo = '<i class="fa-solid fa-motorcycle"></i>';
+            }
+
+            const iconTipoVehi = document.getElementById('icon-tipo-vehi');
+            if (iconTipoVehi) iconTipoVehi.innerHTML = iconoVehiculo;
+
+            const iconModVehi = document.getElementById('icon-mod-vehi');
+            if (iconModVehi) iconModVehi.innerHTML = iconoVehiculo;
+
             setTxt('motero-trab-en', fields.trab_en || fields['Trabaja en'] || fields.trabaja_en || fields.trab_on || '---');
 
             // Botón Llamada
@@ -626,15 +862,85 @@
             }
         }
 
+        const pinBoxes = document.querySelectorAll('.pin-box');
+
+        pinBoxes.forEach((box, idx) => {
+            box.addEventListener('input', (e) => {
+                limpiarErrorModal();
+                const val = e.target.value.replace(/\D/g, '');
+                e.target.value = val ? val[0] : '';
+                if (val && idx < pinBoxes.length - 1) {
+                    pinBoxes[idx + 1].focus();
+                }
+            });
+
+            box.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !box.value && idx > 0) {
+                    pinBoxes[idx - 1].focus();
+                } else if (e.key === 'Enter') {
+                    validarCodigoModal();
+                } else if (e.key === 'Escape') {
+                    cerrarModalAcceso();
+                }
+            });
+
+            box.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, pinBoxes.length);
+                pasted.split('').forEach((char, i) => {
+                    if (pinBoxes[i]) pinBoxes[i].value = char;
+                });
+                const nextFocus = Math.min(pasted.length, pinBoxes.length - 1);
+                pinBoxes[nextFocus].focus();
+                limpiarErrorModal();
+            });
+        });
+
         function desbloquearCampos() {
-            const inputCode = prompt("Ingrese el código de acceso autorizado:");
+            const modal = document.getElementById('access-modal');
+            pinBoxes.forEach(b => {
+                b.value = '';
+                b.classList.remove('error');
+            });
+            limpiarErrorModal();
+            modal.classList.add('active');
+            setTimeout(() => pinBoxes[0].focus(), 120);
+        }
+
+        function cerrarModalAcceso() {
+            document.getElementById('access-modal').classList.remove('active');
+        }
+
+        function cerrarModalSiFuera(e) {
+            if (e.target.id === 'access-modal') {
+                cerrarModalAcceso();
+            }
+        }
+
+        function limpiarErrorModal() {
+            document.getElementById('modal-error').classList.remove('visible');
+            pinBoxes.forEach(b => b.classList.remove('error'));
+        }
+
+        function validarCodigoModal() {
+            const inputCode = Array.from(pinBoxes).map(b => b.value).join('');
             if (inputCode === ACCESS_CODE) {
+                cerrarModalAcceso();
                 const restrictedSec = document.getElementById('restricted-section');
                 const btnUnlock = document.getElementById('btn-unlock');
                 if (restrictedSec) restrictedSec.classList.remove('hidden');
                 if (btnUnlock) btnUnlock.classList.add('hidden');
-            } else if (inputCode !== null) {
-                alert("Código incorrecto. Acceso denegado.");
+            } else {
+                const modalCard = document.getElementById('security-modal-card');
+                document.getElementById('modal-error').classList.add('visible');
+                pinBoxes.forEach(b => {
+                    b.classList.add('error');
+                    b.value = '';
+                });
+                modalCard.classList.remove('shake');
+                void modalCard.offsetWidth;
+                modalCard.classList.add('shake');
+                pinBoxes[0].focus();
             }
         }
     </script>
